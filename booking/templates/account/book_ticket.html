@@ -1,0 +1,84 @@
+{% extends "account/base.html" %}
+{% load widget_tweaks %}
+
+{% block title %}Book Ticket{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <div class="card shadow-lg">
+
+        <div class="card-header bg-danger text-white text-center">
+          <h3>🏁 Book Ticket</h3>
+        </div>
+
+        <div class="card-body">
+
+          <h4 class="mb-3">{{ event.title }}</h4>
+
+          <p><strong>Location:</strong> {{ event.location }}</p>
+          <p><strong>Date:</strong> {{ event.event_date|date:"M d, Y H:i" }}</p>
+          <p><strong>Price per ticket:</strong> $ {{ event.price }}</p>
+          <p><strong>Available Tickets:</strong> {{ event.available_tickets }}</p>
+
+          <hr>
+
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags }} alert-dismissible fade show mb-3" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          <form method="POST" action="{% url 'accounts:book_ticket' event.id %}">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              {{ form.quantity.label_tag }}
+              {{ form.quantity|add_class:"form-control" }}
+              {% if form.quantity.errors %}
+                <div class="text-danger">{{ form.quantity.errors }}</div>
+              {% endif %}
+            </div>
+
+            <div class="alert alert-info">
+              <strong>Total Cost:</strong> <span id="total-cost">$ {{ event.price }}</span>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <a href="{% url 'accounts:event' %}" class="btn btn-secondary">Cancel</a>
+              <button type="submit" class="btn btn-primary btn-lg">
+                <i class="fab fa-cc-paypal me-2"></i>Pay with Fawry <i class="fas fa-credit-card ms-1"></i>
+              </button>
+            </div>
+          </form>
+
+          <script>
+            const quantityInput = document.querySelector('input[name="quantity"]');
+            quantityInput.addEventListener('input', function() {
+              let qty = parseInt(this.value || 1);
+              if(qty < 1) qty = 1;
+              if(qty > {{ event.available_tickets }}) qty = {{ event.available_tickets }};
+              this.value = qty;
+
+              const price = {{ event.price }};
+              document.getElementById('total-cost').textContent = '$ ' + (qty * price).toFixed(2);
+            });
+          </script>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock content %}

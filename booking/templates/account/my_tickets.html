@@ -1,0 +1,61 @@
+{% extends "account/base.html" %}
+
+{% block title %}My Tickets{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-ticket-alt me-2 text-primary"></i>My Tickets</h2>
+        <h4 class="text-success">Total Spent: ${{ total_spent|floatformat:2 }}</h4>
+      </div>
+      
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      {% if tickets %}
+        <div class="row">
+          {% for ticket in tickets %}
+            <div class="col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 shadow-sm">
+                <img src="{{ ticket.event.image.url }}" class="card-img-top" alt="{{ ticket.event.title }}" style="height: 200px; object-fit: cover;">
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">{{ ticket.event.title }}</h5>
+                  <p class="card-text">{{ ticket.event.location }}</p>
+                  <p class="card-text"><small class="text-muted">Event Date: {{ ticket.event.event_date|date:"M d, Y H:i" }}</small></p>
+                  <p class="card-text"><small class="text-muted">Booking Date: {{ ticket.booking_date|date:"M d, Y H:i" }}</small></p>
+                  <p class="card-text"><strong>Quantity: {{ ticket.quantity }}</strong></p>
+<p class="card-text text-success fw-bold fs-5">Total: $ {{ ticket.total_cost|floatformat:2 }}</p>
+                  <p class="card-text"><span class="badge bg-{{ ticket.payment_status }} fs-6">{{ ticket.payment_status|title }}</span> <span class="badge bg-{{ ticket.status|lower }} text-dark">{{ ticket.status|title }}</span></p>
+                  {% if ticket.transaction_id %}
+                  <p class="card-text"><small class="text-muted">Transaction ID: {{ ticket.transaction_id }}</small></p>
+                  {% endif %}
+                </div>
+              </div>
+         <form method="POST" action="{% url 'accounts:cancel_ticket' ticket.id %}">
+    {% csrf_token %}
+    <button class="btn btn-danger">
+        Cancel Ticket
+    </button>
+</form>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="text-center py-5">
+          <i class="fas fa-ticket-alt fa-3x text-muted mb-3"></i>
+          <h4 class="text-muted">No tickets booked yet</h4>
+          <p class="text-muted">Book your first event ticket from the <a href="{% url 'accounts:event' %}">Events page</a></p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

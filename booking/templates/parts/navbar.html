@@ -1,0 +1,92 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-danger shadow-sm">
+  <div class="container">
+
+    <!-- Logo -->
+    <a href="{% url 'accounts:event' %}" class="navbar-brand fw-bold text-warning">
+      <i class="fas fa-ticket-alt me-2"></i>Booking
+    </a>
+
+    <!-- Mobile Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Content -->
+    <div class="collapse navbar-collapse" id="navbarContent">
+
+      <!-- Search -->
+      <form class="d-flex mx-lg-auto my-3 my-lg-0" method="GET" action="{% url 'accounts:event_search' %}">
+        <input 
+          class="form-control rounded-pill me-2"
+          type="search"
+          name="query"
+          placeholder="Search events..."
+        >
+
+        <button class="btn btn-warning rounded-pill px-4">
+          <i class="fas fa-search"></i>
+        </button>
+      </form>
+
+      <!-- Links -->
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+
+        <li class="nav-item">
+          <a href="{% url 'accounts:event' %}" class="nav-link">
+            <i class="fas fa-calendar-alt me-1"></i> Events
+          </a>
+        </li>
+
+        {% if user.is_authenticated %}
+
+        <li class="nav-item">
+          <span class="nav-link text-light">
+            <i class="fas fa-user-circle me-1"></i> {{user.username}}
+          </span>
+        </li>
+
+        {% if user.is_staff %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="fas fa-cog me-1"></i> Admin
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url 'accounts:create_event' %}">Create Event</a></li>
+            <li><a class="dropdown-item" href="{% url 'admin:index' %}">Admin Panel</a></li>
+          </ul>
+        </li>
+        {% endif %}
+
+        <li class="nav-item">
+          <a href="{% url 'accounts:my_tickets' %}" class="nav-link me-lg-2">
+            <i class="fas fa-ticket-alt me-1"></i> My Tickets
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'accounts:logout' %}" class="btn btn-warning">
+            Logout
+          </a>
+        </li>
+
+        {% else %}
+
+        <li class="nav-item">
+          <a href="{% url 'accounts:register' %}" class="nav-link">
+            Register
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="{% url 'accounts:login' %}" class="btn btn-warning ms-lg-2">
+            Login
+          </a>
+        </li>
+
+        {% endif %}
+
+      </ul>
+
+    </div>
+
+  </div>
+</nav>

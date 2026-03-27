@@ -1,0 +1,39 @@
+{% extends "account/base.html" %}
+
+{% block title %}Payment Cancelled{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+      <div class="card border-warning shadow-lg">
+        <div class="card-header bg-warning text-dark">
+          <h2><i class="fas fa-times-circle me-2"></i>Payment Cancelled</h2>
+        </div>
+        <div class="card-body">
+          <i class="fas fa-credit-card fa-5x text-warning mb-4"></i>
+          
+          <h3>Payment was not completed</h3>
+          
+          <div class="alert alert-warning">
+            <strong>No charges applied.</strong> Your booking has been cancelled.
+            <br>You can try booking again anytime.
+          </div>
+          
+          <div class="row mt-4">
+            <div class="col-md-12">
+              <h5>Ready to try again?</h5>
+              <a href="{% url 'accounts:event' %}" class="btn btn-primary btn-lg me-3">
+                <i class="fas fa-calendar me-2"></i>Browse Events
+              </a>
+              <a href="{% url 'accounts:my_tickets' %}" class="btn btn-outline-secondary btn-lg">
+                <i class="fas fa-ticket-alt me-2"></i>My Tickets
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

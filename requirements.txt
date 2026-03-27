@@ -1,0 +1,4 @@
+requests==2.32.3
+django-bootstrap5==24.11.4
+crispy-bootstrap5==2024.8
+
